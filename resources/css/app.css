@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #17132b;
+    --color-paper: #f3f2f8;
+    --color-brand: #5b3fd9;
+    --color-brand-dark: #2e1f7a;
+    --color-stamp: #ffc83d;
+    --shadow-hard: 4px 4px 0 0 #17132b;
+}
+
+@layer components {
+    .card { @apply rounded-lg border-2 border-ink bg-white p-5 shadow-hard; }
+    .input { @apply w-full rounded-md border-2 border-ink bg-white px-3 py-2 focus:outline-4 focus:outline-brand/40; }
+    .btn { @apply cursor-pointer rounded-md border-2 border-ink px-4 py-2 font-bold shadow-hard transition hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-brand/40; }
+    .btn-primary { @apply bg-brand text-white; }
+    .btn-plain { @apply bg-white text-ink; }
+}
+
+[x-cloak] { display: none !important; }

@@ -15,7 +15,12 @@
         <button class="btn btn-primary">Tampilkan</button>
     </form>
 
-    <p class="mb-3 font-bold">{{ $summary }}</p>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <p class="font-bold">{{ $summary }}</p>
+        <a href="{{ request()->fullUrlWithQuery(['cetak' => 1, 'page' => null]) }}" target="_blank" class="btn btn-plain flex items-center gap-2">
+            <i data-lucide="printer" class="size-5"></i> Cetak
+        </a>
+    </div>
     @if ($type === 'stok')
         <p class="mb-3 text-sm">Stok menampilkan kondisi saat ini, tanpa filter tanggal.</p>
     @endif

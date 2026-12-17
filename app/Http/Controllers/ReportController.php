@@ -47,6 +47,15 @@ class ReportController extends Controller
             $summary .= '. Total '.$this->rupiah($total).', sudah lunas '.$this->rupiah($paid);
         }
 
+        // Mode cetak: semua baris sesuai filter, tanpa pagination.
+        if ($request->boolean('cetak')) {
+            return view('reports-print', [
+                'title' => self::TYPES[$type],
+                'rows' => $query->get()->map($row),
+                ...compact('type', 'from', 'to', 'headers', 'summary'),
+            ]);
+        }
+
         $rows = $query->paginate(15)->withQueryString()->through($row);
         $chart = $request->user()->role === Role::Head ? MonthlyStats::chart() : null;
 
